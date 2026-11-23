@@ -111,7 +111,6 @@ for(i=1; i<=rows ; i++){
 
 
 function toggle_modal(){
-    console.log('test')
     document.getElementById('overlay').classList.toggle('active')
     document.getElementById('modal').classList.toggle('side-bar-open')
 }
@@ -154,3 +153,49 @@ function prev(){
 setInterval(next,5000)
 // setTimeout(next(),5000)
 
+
+    // simplyCountdown(".my-super-countdown", {
+    //     year: 2027,
+    //     month: 12,
+    //     day: 25,
+    // });
+    
+// =================================inputs==============================
+function clear_notif(type){
+    document.getElementById('notif').classList.remove(type)
+    document.getElementById('message').textContent = ''
+
+    document.getElementById('notif').style.display = 'none'
+}
+
+function notif(message, type){
+    document.getElementById('notif').classList.add(type)
+    document.getElementById('message').textContent = message
+
+    document.getElementById('notif').style.display = 'block'
+
+    setTimeout( () => clear_notif(type),5000)
+}
+
+
+function submit(){
+    username = document.getElementById('username').value
+    email = document.getElementById('email').value
+    pass1 = document.getElementById('pass1').value
+    pass2 = document.getElementById('pass2').value
+
+    passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]).{8,}$/
+    usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{2,15}$/
+    emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+    if(!passRegex.test(pass1)){
+        notif('پسورد شما مناسب نیست','error')
+        console.log('check')
+    }
+
+
+    // console.log(username)
+    // console.log(email)
+    // console.log(pass1)
+    // console.log(pass2)
+}

@@ -18,16 +18,27 @@
 
       <hr />
 
-      <h3>نام کاربری</h3>
-      <input type="text" />
+      <div class="input-group">
+        <input id="username" type="text" placeholder=" "/>
+        <label>نام کاربری</label>
+      </div>
+      <div class="input-group">
+        <input type="text" placeholder=" " id="email"/>
+        <label> ایمیل</label>
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder=" " id="pass1"/>
+        <label>رمز عبور</label>
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder=" " id="pass2"/>
+        <label>تکرار رمز عبور</label>
+      </div>
 
-      <h3>رمز عبور</h3>
-      <input type="password" />
-      <button><b>ورود</b></button>
+      
+      <button onclick="submit()"><b>ورود</b></button>
       <p href="">هنوز اکانت نداری؟! <a href="">اینجا</a> کلیک کن</p>
     </div>
-
-
     <div class="contact-us-modal" id="contact">
 
 
@@ -38,6 +49,9 @@
 
 
 
+    </div>
+    <div class="notif" id="notif">
+      <h3 id="message">sample text</h3>
     </div>
     <div class="floatingButton" onclick="toggle_contact()">تماس با ما</div>
 
