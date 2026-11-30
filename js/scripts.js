@@ -164,16 +164,13 @@ setInterval(next,5000)
 function clear_notif(type){
     document.getElementById('notif').classList.remove(type)
     document.getElementById('message').textContent = ''
-
     document.getElementById('notif').style.display = 'none'
 }
 
 function notif(message, type){
     document.getElementById('notif').classList.add(type)
     document.getElementById('message').textContent = message
-
     document.getElementById('notif').style.display = 'block'
-
     setTimeout( () => clear_notif(type),5000)
 }
 
@@ -189,13 +186,24 @@ function submit(){
     emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
     if(!passRegex.test(pass1)){
-        notif('پسورد شما مناسب نیست','error')
+        notif('پسورد شما مناسب نیست','info')
         console.log('check')
     }
-
 
     // console.log(username)
     // console.log(email)
     // console.log(pass1)
     // console.log(pass2)
+}
+
+x = document.createElement('h1')
+x.textContent = 'hello world'
+x.classList.add('test')
+x.style.backgroundColor = 'red'
+
+document.getElementById('notif-area').appendChild(x)
+
+
+function CreateNotif(){
+    
 }
