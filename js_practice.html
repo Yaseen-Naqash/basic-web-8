@@ -769,7 +769,9 @@
             
 
             <div class="list-container" id="tasksHolder">
-                
+                <div class="list-item">
+                    <span class="task">test 5 </span>
+                </div>
             </div>
         </section>  
 
@@ -897,7 +899,6 @@
             document.getElementById('tab2').classList.add('active')
             document.getElementById('tab3').classList.remove('active')
         })
-
         document.getElementById('tab-header3').addEventListener('click', function name(params) {
             document.getElementById('tab-header3').classList.add('active')
             document.getElementById('tab-header2').classList.remove('active')
@@ -907,39 +908,73 @@
             document.getElementById('tab2').classList.remove('active')
             document.getElementById('tab3').classList.add('active')
         })
-
         function search(){
             inputSearch = document.getElementById('searchInput').value
             items = document.querySelectorAll('.list-item')
             if(inputSearch.length > 1){
                 for(i=0; i<items.length; i++){
-
-
                     if(! items[i].textContent.toLowerCase().includes(inputSearch.toLowerCase())){
-                        items[i].style.display = 'none'
-                        
+                        items[i].style.display = 'none'   
                     }
-
                 }
             }
             else{
                 for(i=0; i<items.length; i++){
-
                     items[i].style.display = 'block'
-                        
-                    
-
                 }
-
             }
+        }
 
-            
+    function create_task(inputValue){
+        div = document.createElement('div')
+        div.classList.add('list-item')
+
+        span = document.createElement('span')
+        span.classList.add('task')
+        span.textContent = inputValue
+
+        div.appendChild(span)
+
+        document.getElementById('tasksHolder').appendChild(div)
+
+
+    }        
+    tasks = []
+    function submit_task(){
+        inputValue = document.getElementById('taskValue').value
+
+        tasks.push(inputValue)
+
+        
+        localStorage.setItem('tasks', JSON.stringify(tasks))
+
+        create_task(inputValue)
+    }
+
+
+
+    function render(){
+        tasksItem = JSON.parse(localStorage.getItem('tasks'))
+        for(i=0; i<tasksItem.length; i++){
+            div = document.createElement('div')
+            div.classList.add('list-item')
+
+            span = document.createElement('span')
+            span.classList.add('task')
+            span.textContent = tasksItem[i]
+
+            div.appendChild(span)
+
+            document.getElementById('tasksHolder').appendChild(div)
 
         }
 
+    }
 
+    render()
 
+    
     </script>
-
 </body>
 </html>
+

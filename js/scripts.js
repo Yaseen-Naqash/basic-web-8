@@ -271,3 +271,11 @@ function submit(){
 // document.getElementById('username').addEventListener('keypress', checkInput)
 
 
+
+localStorage.setItem('test','reza')
+localStorage.getItem('test')
+localStorage.removeItem('test')
+localStorage.clear()
+
+JSON.stringify()
+JSON.parse()
