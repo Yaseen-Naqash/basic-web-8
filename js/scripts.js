@@ -173,6 +173,9 @@ function notif(message, type){
     document.getElementById('notif').style.display = 'block'
     setTimeout( () => clear_notif(type),5000)
 }
+    passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]).{8,}$/
+    usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{2,15}$/
+    emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
 
 function submit(){
@@ -181,29 +184,90 @@ function submit(){
     pass1 = document.getElementById('pass1').value
     pass2 = document.getElementById('pass2').value
 
-    passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]).{8,}$/
-    usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{2,15}$/
-    emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
-    if(!passRegex.test(pass1)){
+    notif_list = []
+    if(!passRegex.test(pass1) || pass1 != pass2){
         notif('پسورد شما مناسب نیست','info')
-        console.log('check')
+
+        // notif_dict = {
+        //     'message' : 'پسورد شما مناسب نیست',
+        //     'type': 'error',
+        // }
+
+        // notif_list.push(notif_dict)
+        
+    }
+    else if(!usernameRegex.test(username)){
+        notif('نام کاربری شما مناسب نیست','info')
+
+        // notif_dict = {
+        //     'message' : 'نام کاربری شما مناسب نیست',
+        //     'type': 'info',
+        // }
+        // notif_list.push(notif_dict)
+        
     }
 
+
+
+    CreateNotifDict(notif_list)
     // console.log(username)
     // console.log(email)
     // console.log(pass1)
     // console.log(pass2)
 }
 
-x = document.createElement('h1')
-x.textContent = 'hello world'
-x.classList.add('test')
-x.style.backgroundColor = 'red'
+// x = document.createElement('h1')
+// x.textContent = 'hello world'
+// x.classList.add('test')
+// x.style.backgroundColor = 'red'
 
-document.getElementById('notif-area').appendChild(x)
+// document.getElementById('notif-area').appendChild(x)
 
 
-function CreateNotif(){
+// function CreateNotifDict( notif_list ){
+//     // notif_list = []
+//     // notif_dict = {
+//     //     'message' : 'this is my first message',
+//     //     'type': 'error',
+//     // }
+
+//     // notif_list.push(notif_dict)
+//     // notif_list.push(notif_dict)
+//     // notif_list.push(notif_dict)
+//     // notif_list.push(notif_dict)
+//     // notif_list.push(notif_dict)
+
+//     for(i=0; i<notif_list.length; i++){
+//         div = document.createElement('div')
+//         div.classList.add('notif2')
+//         div.classList.add(notif_list[i]['type'])
+
+//         h1 = document.createElement('h3')
+//         h1.textContent = notif_list[i]['message']
+
+//         div.appendChild(h1)
+//         document.getElementById('notif-area').appendChild(div)
+//     }
+
+
+// }
+
+
+// function checkInput(){
+//     username = document.getElementById('username').value
+//     if(!passRegex.test(username)){
+//         notif('پسورد شما مناسب نیست','error')
+//     }
+
+//     else{
+//         console.log('test')
+//         notif('پسورد شما مناسب است','success')
+//     }
     
-}
+
+// }
+
+// document.getElementById('username').addEventListener('keypress', checkInput)
+
+
