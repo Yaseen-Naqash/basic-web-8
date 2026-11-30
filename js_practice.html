@@ -691,12 +691,12 @@
         <section class="section">
             <h2>10. Tab Component</h2>
             <div class="tabs" id="tabGroup">
-                <div class="tab active" data-tab="tab1">Tab 1</div>
-                <div class="tab" data-tab="tab2">Tab 2</div>
-                <div class="tab" data-tab="tab3">Tab 3</div>
+                <div class="tab active" id="tab-header1">Tab 1</div>
+                <div class="tab " id="tab-header2">Tab 2</div>
+                <div class="tab" id="tab-header3">Tab 3</div>
             </div>
             <div class="tab-content active" id="tab1">Content for Tab 1 - Welcome!</div>
-            <div class="tab-content" id="tab2">Content for Tab 2 - Hello!</div>
+            <div class="tab-content " id="tab2">Content for Tab 2 - Hello!</div>
             <div class="tab-content" id="tab3">Content for Tab 3 - Goodbye!</div>
         </section>
 
@@ -875,7 +875,71 @@
     <!-- Put your JavaScript here! -->
 
 
-    <script src="../js/jspractice.js"></script>
+    <script>
+
+        document.getElementById('tab-header1').addEventListener('click', function name(params) {
+            document.getElementById('tab-header1').classList.add('active')
+            document.getElementById('tab-header2').classList.remove('active')
+            document.getElementById('tab-header3').classList.remove('active')
+
+            document.getElementById('tab1').classList.add('active')
+            document.getElementById('tab2').classList.remove('active')
+            document.getElementById('tab3').classList.remove('active')
+            
+        })
+
+        document.getElementById('tab-header2').addEventListener('click', function name(params) {
+            document.getElementById('tab-header2').classList.add('active')
+            document.getElementById('tab-header1').classList.remove('active')
+            document.getElementById('tab-header3').classList.remove('active')
+
+            document.getElementById('tab1').classList.remove('active')
+            document.getElementById('tab2').classList.add('active')
+            document.getElementById('tab3').classList.remove('active')
+        })
+
+        document.getElementById('tab-header3').addEventListener('click', function name(params) {
+            document.getElementById('tab-header3').classList.add('active')
+            document.getElementById('tab-header2').classList.remove('active')
+            document.getElementById('tab-header1').classList.remove('active')
+
+            document.getElementById('tab1').classList.remove('active')
+            document.getElementById('tab2').classList.remove('active')
+            document.getElementById('tab3').classList.add('active')
+        })
+
+        function search(){
+            inputSearch = document.getElementById('searchInput').value
+            items = document.querySelectorAll('.list-item')
+            if(inputSearch.length > 1){
+                for(i=0; i<items.length; i++){
+
+
+                    if(! items[i].textContent.toLowerCase().includes(inputSearch.toLowerCase())){
+                        items[i].style.display = 'none'
+                        
+                    }
+
+                }
+            }
+            else{
+                for(i=0; i<items.length; i++){
+
+                    items[i].style.display = 'block'
+                        
+                    
+
+                }
+
+            }
+
+            
+
+        }
+
+
+
+    </script>
 
 </body>
 </html>
